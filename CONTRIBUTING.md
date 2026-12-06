@@ -32,8 +32,12 @@ pytest -q tests
 mypy .
 ```
 
-CI (`.github/workflows/`) runs both of the above plus an experiment smoke test against a
-mock LLM provider, so it works the same for a fork with no external credentials. `mypy`
+CI (`.github/workflows/`) runs both of the above (`tests.yml`) on pushes to `main` and on
+pull requests that touch `consciousness-sim/`. Pull requests that touch `core/`, `llm/`,
+`memory/`, `experiments/`, or `scripts/experiment.py` also run an experiment smoke test
+against a mock LLM provider (`experiment-smoke.yml`). Neither needs external credentials,
+so CI works the same for a fork. A pull request that changes only root-level files (such
+as this file, `README.md`, or `INDICATORS.md`) triggers no checks. `mypy`
 is a blocking step, so a type error fails the build; its settings live in
 `pyproject.toml`'s `[tool.mypy]` section, which runs `strict = true` over first-party
 code with `tests/` excluded. New code therefore needs full annotations on every

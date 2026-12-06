@@ -8,11 +8,12 @@
 
 ## Testing
 
-<!-- e.g. `pytest -q tests` from consciousness-sim/, plus anything manual -->
+<!-- e.g. `pytest -q tests` and `mypy .` from consciousness-sim/, plus anything manual -->
 
 ## Checklist
 
 - [ ] Tests pass locally (`pytest -q tests` from `consciousness-sim/`)
+- [ ] Type check passes (`mypy .` from `consciousness-sim/`; blocking in CI)
 - [ ] No code comment, log message, or variable name asserts a phenomenal
       state (see CLAUDE.md, "Distinguish functional simulation from
       phenomenal claims")
