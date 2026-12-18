@@ -52,6 +52,20 @@ python scripts/spawn.py --name "Test"
 
 Or run [`./setup.sh`](../setup.sh) from the repo root to automate installing Ollama,
 pulling a model sized to your available memory, and installing Python dependencies.
+Three things it does that the steps above do not:
+
+- It installs the requirements into whichever interpreter `$PYTHON` names (default
+  `python3`). It creates no virtualenv and does not check the Python version, so
+  activate a 3.11+ venv first or run `PYTHON=python3.11 ./setup.sh`.
+- With at least 4 GiB of memory free it pulls `llama3.1` instead of `llama3.2:3b`.
+- When the model it pulled differs from `llm.model` in
+  `config/default_consciousness.yaml`, it rewrites that line of the tracked file in
+  place. Every instance without its own `config.yaml` (see
+  [Configuration Guide](#configuration-guide-configdefault_consciousnessyaml)) then
+  runs against `llama3.1`, whose embeddings have a different
+  dimensionality from `llama3.2:3b`'s, so an existing instance's `memory.db` stops
+  accepting inserts (see `llm.embed_model` below). The change also shows up in
+  `git status`; `git checkout -- config/default_consciousness.yaml` restores it.
 
 By default the framework is configured for a **local open-source model via Ollama** (`provider: ollama`, `model: llama3.2:3b`).
 Cloud providers (`openai`, `anthropic`) remain optional overrides.
